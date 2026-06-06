@@ -1,3 +1,58 @@
 /*
     You can add your own custom styles here.
 */
+
+body {
+  position: relative;
+  background-color: #050714;
+  color: #f8f9ff;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(160, 80, 255, 0.55), transparent 18%),
+    radial-gradient(circle at 75% 25%, rgba(0, 210, 255, 0.35), transparent 20%),
+    radial-gradient(circle at 50% 65%, rgba(255, 90, 160, 0.32), transparent 18%),
+    radial-gradient(circle at 30% 80%, rgba(120, 200, 255, 0.2), transparent 18%);
+  background-size: 180% 180%;
+  filter: blur(80px) saturate(200%);
+  mix-blend-mode: screen;
+  animation: tsplasma-move 14s ease-in-out infinite alternate;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(circle at 60% 25%, rgba(255, 255, 255, 0.08), transparent 20%),
+              radial-gradient(circle at 40% 60%, rgba(255, 255, 255, 0.06), transparent 18%);
+  filter: blur(28px);
+  opacity: 0.85;
+}
+
+@keyframes tsplasma-move {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translate3d(8%, -6%, 0) scale(1.04);
+  }
+  50% {
+    transform: translate3d(-9%, 4%, 0) scale(0.98);
+  }
+  75% {
+    transform: translate3d(6%, 8%, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
